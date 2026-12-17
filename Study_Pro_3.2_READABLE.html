@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Pro 3.2</title>
+<style>
+:root{--bg:#070b18;--side:#0a1228;--panel:#101a35;--panel2:#151f40;--line:#27345b;--txt:#f4f5ff;--muted:#9ba8ca;--purple:#9867ef;--purple2:#7752d8;--cyan:#54e2d0;--green:#35d39a;--red:#f16d8c;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#1d2050 0,transparent 35%),var(--bg);color:var(--txt);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{border:0;cursor:pointer;color:white;background:linear-gradient(135deg,var(--purple),var(--purple2));padding:10px 14px;border-radius:11px;font-weight:700;transition:.2s}button:hover{filter:brightness(1.13);transform:translateY(-1px)}button.ghost{background:#202b4d;border:1px solid var(--line)}button.red{background:#71334d}button.iconbtn{padding:9px 11px;background:#172342;border:1px solid var(--line)}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;background:#0b1430;color:var(--txt);padding:11px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--purple)}textarea{min-height:100px;resize:vertical}a{color:#c6b1ff}.muted{color:var(--muted)}.tiny{font-size:11px}.hidden{display:none!important}
+.app{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:100vh}.sidebar{background:linear-gradient(180deg,#0b142b,#080f20);border-right:1px solid #1e2b4d;padding:22px 15px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;align-items:center;gap:11px;padding:2px 10px 24px}.brandmark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#b38aff,#7555e8);display:grid;place-items:center;font-size:20px;box-shadow:0 5px 22px #9867ef55}.brand strong{font-size:18px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px}.navlabel{font-size:10px;color:#7180a6;font-weight:800;letter-spacing:1.5px;padding:10px 12px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{background:transparent;color:#c3cbe1;text-align:left;padding:11px 12px;display:flex;align-items:center;gap:12px;border-radius:12px;font-weight:600}.nav button .ico{width:23px;text-align:center;font-size:17px}.nav button small{display:block;color:#8795b9;font-weight:400;font-size:10px}.nav button.active{background:linear-gradient(100deg,#9665e9,#8862e9);color:white;box-shadow:0 8px 24px #8058df40}.nav button.active small{color:#eee4ff}.nav button:hover:not(.active){background:#172342}.profile{margin-top:auto;border:1px solid #263456;border-radius:15px;padding:12px;display:flex;gap:10px;align-items:center;background:#0c172d}.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#a77aff,#7356db);display:grid;place-items:center;font-weight:800}.profile .who{min-width:0;flex:1}.profile strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.profile small{color:var(--muted)}
+.main{min-width:0}.topbar{height:76px;border-bottom:1px solid #1c2948;display:flex;align-items:center;gap:16px;padding:0 28px;position:sticky;top:0;background:#080f20eF;backdrop-filter:blur(16px);z-index:5}.search{max-width:480px;position:relative;flex:1}.search input{border-radius:24px;padding:11px 16px 11px 42px;background:#0d1731}.search span{position:absolute;left:15px;top:9px;color:#8391b7;font-size:17px}.topactions{margin-left:auto;display:flex;gap:9px;align-items:center}.content{max-width:1500px;margin:auto;padding:25px 28px 45px}.page{display:none}.page.active{display:block}.welcome{border-radius:25px;background:linear-gradient(115deg,#8758d8,#a47aef 58%,#8159d7);padding:30px 32px;min-height:260px;display:flex;align-items:center;justify-content:space-between;gap:25px;box-shadow:0 15px 40px #8758d844;position:relative;overflow:hidden}.welcome:after{content:"";position:absolute;width:300px;height:300px;right:12%;top:-170px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 38px #ffffff08,0 0 0 76px #ffffff05;pointer-events:none}.welcome h1{font-size:clamp(30px,4vw,54px);line-height:1.08;margin:0 0 14px;letter-spacing:-1.5px}.welcome p{font-size:17px;color:#f0e8ff;margin:0 0 20px}.chips{display:flex;gap:9px;flex-wrap:wrap}.chip{border-radius:25px;padding:8px 13px;background:#ffffff25;border:1px solid #ffffff22;font-weight:700}.quicktimer{z-index:1;min-width:190px;background:#7047c6a8;border:1px solid #ffffff30;border-radius:19px;padding:20px;text-align:center;box-shadow:0 12px 28px #43227a55}.quicktimer strong{font-size:37px;display:block;margin:8px 0}.quicktimer .row{display:flex;justify-content:center;gap:7px}.quicktimer button{background:#ffffff30;padding:8px 11px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:19px 0}.stat,.panel{background:linear-gradient(145deg,#111d3a,#0d1730);border:1px solid #202e53;border-radius:17px;padding:19px;box-shadow:var(--shadow)}.stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.staticon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:#233d70;color:#77b9ff}.stat strong{font-size:29px;display:block;margin:7px 0 0}.trend{color:var(--green);font-size:11px}.grid2{display:grid;grid-template-columns:1.3fr .9fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.panel h2,.panel h3{margin:0 0 15px}.panel h2{font-size:17px}.panel h3{font-size:15px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.panelhead h2{margin:0}.taskrow,.goalrow,.noterow,.userrow{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #202d4c}.taskrow:last-child,.goalrow:last-child,.noterow:last-child,.userrow:last-child{border:0}.taskrow .grow,.goalrow .grow,.noterow .grow,.userrow .grow{flex:1;min-width:0}.taskrow.done .tasktitle{text-decoration:line-through;color:#7d8aaa}.tasktitle{font-weight:650;overflow-wrap:anywhere}.subline{font-size:11px;color:var(--muted);margin-top:3px}.check{width:19px;height:19px;accent-color:#9b70ef}.empty{color:var(--muted);padding:22px 8px;text-align:center}.progress{height:8px;background:#263252;border-radius:10px;overflow:hidden;margin-top:9px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#8d62e8,#54e2d0);border-radius:10px}.formrow{display:flex;gap:10px;margin:12px 0}.formrow>*{flex:1}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.timerbox{text-align:center;padding:35px 15px}.clock{font-size:clamp(55px,9vw,92px);font-weight:850;letter-spacing:3px;margin:10px}.timerbuttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px}.pill{font-size:11px;background:#263455;border-radius:30px;padding:5px 9px;color:#cbd5f0}.note{white-space:pre-wrap;overflow-wrap:anywhere}.bars{height:155px;display:flex;align-items:end;justify-content:space-around;gap:12px;padding:15px 4px 0;border-bottom:1px solid #2a3758}.bar{flex:1;max-width:45px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#b18aff,#6d55d0);min-height:5px;position:relative}.bar label{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted);padding-top:6px}.authwrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 20%,#28245b,transparent 55%),#080e1e}.authcard{width:min(430px,100%);background:#101a35;border:1px solid #2a375e;border-radius:23px;padding:30px;box-shadow:var(--shadow)}.authcard .brand{padding:0 0 18px}.authcard h1{margin:10px 0 5px}.authcard .field{margin:15px 0}.authcard button.full{width:100%;margin-top:8px}.linkbtn{background:none;color:#c4aaff;padding:0}.toast{position:fixed;bottom:22px;right:22px;background:#172647;border:1px solid #46567e;padding:12px 17px;border-radius:12px;box-shadow:var(--shadow);z-index:20}.light{--bg:#e9edf8;--side:#f6f7fc;--panel:#fff;--panel2:#fff;--line:#d8deed;--txt:#1a2340;--muted:#687594;background:#e9edf8;color:#1a2340}.light .sidebar,.light .topbar{background:#f7f8fd}.light .stat,.light .panel,.light .profile{background:#fff;border-color:#dce2ef}.light input,.light textarea,.light select{background:#f7f8fc;color:#1a2340}.light .nav button{color:#34405f}.light .nav button.active{color:#fff}.light .search input{background:#fff}.light .taskrow,.light .goalrow,.light .noterow,.light .userrow{border-color:#e3e7f0}
+body.compact .content{padding-top:16px}body.compact .stat,body.compact .panel{padding:13px}body.compact .stats{gap:10px;margin:12px 0}body.compact .taskrow,body.compact .goalrow{padding:8px 0}
+@media(max-width:1050px){.app{grid-template-columns:220px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.welcome{padding:25px}.quicktimer{min-width:165px}}
+@media(max-width:760px){.app{display:block}.sidebar{position:relative;height:auto;padding:12px;display:block}.brand{padding:5px 8px 12px}.navlabel{display:none}.nav{display:flex;flex-direction:row;overflow:auto;padding-bottom:5px}.nav button{white-space:nowrap;padding:9px}.nav button small,.profile{display:none}.topbar{height:62px;padding:0 14px}.content{padding:16px}.welcome{display:block;padding:23px;min-height:0}.quicktimer{margin-top:22px;max-width:220px}.grid2,.grid3{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.stathead{font-size:10px}.staticon{width:32px;height:32px}.search{max-width:none}.topactions button{padding:8px}.topactions .hideMobile{display:none}}
+
+/* Study Pro 3.1 — refined, emoji-free interface */
+:root{--bg:#090e1b;--side:#0c1425;--panel:#111c30;--panel2:#17243b;--line:#263650;--txt:#edf2fb;--muted:#9aa9c1;--purple:#8b75e8;--purple2:#705bd0;--cyan:#8b75e8;--green:#55c99a;--red:#e87991;--shadow:0 12px 32px #02081755}
+body{background:var(--bg);letter-spacing:.005em}
+button{background:var(--purple);box-shadow:0 3px 10px #705bd022}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #b6a9ff;outline-offset:2px}
+.brandmark{background:#252044;color:#c9bdff;border:1px solid #51458a;font-size:13px;letter-spacing:1px;box-shadow:none}
+.sidebar{background:#0b1323;border-right-color:#202e46}
+.nav button{color:#b7c3d7}
+.nav button.active{background:#292348;color:#fff;box-shadow:inset 3px 0 #a797ff}
+.nav button.active small{color:#d1caff}
+.nav button .ico{font-size:16px;color:#aebbd1}
+.topbar{background:#0b1323ed;border-bottom-color:#202e46}
+.search input{background:#111d31}
+.content{max-width:1440px;padding-top:28px}
+.welcome{background:linear-gradient(112deg,#252044,#30295a 58%,#242044);border:1px solid #51458a;box-shadow:none;min-height:245px}
+.welcome h1{letter-spacing:-1.2px}
+.welcome p{color:#d6d2eb;max-width:540px}
+.chip{background:#ffffff0c;border-color:#ffffff20;color:#e7e4f5;font-size:12px}
+.quicktimer{background:#171d35;border-color:#ffffff20;box-shadow:none}
+.quicktimer button{background:#39315f}
+.stat,.panel{background:#111c30;border-color:#263650;box-shadow:var(--shadow)}
+.stat{transition:border-color .18s,transform .18s}
+.stat:hover{border-color:#62569a;transform:translateY(-2px)}
+.staticon{background:#222c47;color:#c1b7ff}
+.trend{color:#70cba6}
+.progress{background:#26344c}
+.progress span{background:#8b75e8}
+.pill{background:#222e47;color:#c5d0e4}
+.avatar{background:#30295a;color:#e5dfff}
+.toast{background:#18263e;border-color:#3a4b69}
+.authwrap{background:#090e1b}
+.authcard{background:#111c30;border-color:#2a3a55;box-shadow:0 20px 60px #02081777}
+.light{--bg:#f2f4f9;--side:#fff;--panel:#fff;--panel2:#fff;--line:#dce2ed;--txt:#1b2740;--muted:#687792;--purple:#705bd0;--purple2:#5f4bc0;--cyan:#705bd0;--green:#27865f;--red:#c74f70;background:#f2f4f9;color:#1b2740}
+.light .sidebar,.light .topbar{background:#fff;border-color:#dce2ed}
+.light .nav button.active{background:#eeeafd;color:#493b91;box-shadow:inset 3px 0 #705bd0}
+.light .nav button.active small{color:#6659a1}
+.light .welcome{background:linear-gradient(112deg,#e9e5fb,#ded9f5);border-color:#d4ccef;color:#202344}
+.light .welcome p{color:#4f4c70}
+.light .chip{background:#ffffff99;border-color:#d4ccef;color:#38345e}
+.light .quicktimer{background:#f7f5ff;border-color:#d4ccef;color:#252044}
+.light .quicktimer button{background:#e6e1fa;color:#342b69}
+.light .stat,.light .panel,.light .profile{background:#fff;border-color:#dce2ed}
+.light .staticon{background:#eeeafd;color:#6656bd}
+.light .pill{background:#edf0f7;color:#52617d}
+.light .avatar{background:#e8e3fb;color:#493b91}
+.light .toast{background:#fff;border-color:#dce2ed;color:#1b2740}
+@media(max-width:760px){
+ .sidebar{border-right:0;border-bottom:1px solid #202e46;padding:10px 12px}
+ .nav{gap:4px;scrollbar-width:thin}
+ .nav button{font-size:12px;gap:7px}
+ .nav button .ico{width:18px}
+ .topbar{gap:8px}
+ .content{padding:14px 12px 30px}
+ .welcome{border-radius:18px;padding:22px;min-height:0}
+ .welcome h1{font-size:32px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .formrow{flex-wrap:wrap}
+ .formrow>*{min-width:0}
+}
+@media(max-width:420px){
+ .nav button{padding:8px 9px}
+ .nav button .ico{display:none}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat{padding:11px}
+ .stat strong{font-size:21px}
+ .quicktimer{max-width:none}
+}
+
+
+/* Study Pro 3.2 — readable themes and a persistent day/night switch */
+:root{color-scheme:dark;--page:#090e1b;--surface:#111c30;--surface-soft:#17243b;--border:#263650;--text:#edf2fb;--subtext:#a8b5ca;--field:#0d1729;--hover:#1b2940}
+body{background:var(--page);color:var(--text)}
+.panel,.stat,.authcard,.profile{color:var(--text)}
+.panel p,.stat p,.subline,.muted,.field label{color:var(--subtext)}
+input,textarea,select{background:var(--field);color:var(--text);border-color:var(--border)}
+input::placeholder,textarea::placeholder{color:var(--subtext);opacity:.82}
+button.ghost,.iconbtn{color:var(--text)}
+.theme-toggle{display:inline-flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface-soft);color:var(--text);box-shadow:none;font-size:12px;font-weight:700;white-space:nowrap}
+.theme-toggle:hover{transform:none;filter:brightness(1.08)}
+.theme-symbol{font-size:16px;line-height:1}
+.switch-track{width:34px;height:19px;border-radius:20px;background:#46536b;padding:2px;display:inline-flex;align-items:center;transition:background .2s}
+.switch-knob{width:15px;height:15px;border-radius:50%;background:#fff;display:block;transition:transform .2s}
+body.light .switch-track{background:#705bd0}
+body.light .switch-knob{transform:translateX(15px)}
+body.light{color-scheme:light;--page:#f2f4f9;--surface:#fff;--surface-soft:#f4f5fa;--border:#dce2ed;--text:#1b2740;--subtext:#596984;--field:#fff;--hover:#eceff7;background:var(--page);color:var(--text)}
+body.light .sidebar,body.light .topbar{background:#fff;border-color:var(--border)}
+body.light .sidebar{background:#fff}
+body.light .brand small,body.light .nav button small{color:#66748d}
+body.light .nav button{color:#34415c}
+body.light .nav button:hover:not(.active){background:#f0f2f8}
+body.light .nav button.active{background:#eeeafd;color:#493b91;box-shadow:inset 3px 0 #705bd0}
+body.light .nav button.active small{color:#6659a1}
+body.light .panel,body.light .stat,body.light .profile,body.light .authcard{background:#fff;color:var(--text);border-color:var(--border);box-shadow:0 8px 24px #26365312}
+body.light .panel p,body.light .stat p,body.light .muted,body.light .subline,body.light .field label{color:var(--subtext)}
+body.light input,body.light textarea,body.light select{background:#fff;color:var(--text);border-color:var(--border)}
+body.light input::placeholder,body.light textarea::placeholder{color:#7a879c}
+body.light .search input{background:#f7f8fc;color:var(--text)}
+body.light .welcome{background:linear-gradient(112deg,#e9e5fb,#ded9f5);border-color:#d4ccef;color:#202344}
+body.light .welcome p{color:#4f4c70}
+body.light .chip{background:#ffffffaa;border-color:#d4ccef;color:#38345e}
+body.light .quicktimer{background:#f7f5ff;border-color:#d4ccef;color:#252044}
+body.light .quicktimer button{background:#e6e1fa;color:#342b69}
+body.light .pill{background:#edf0f7;color:#52617d}
+body.light .staticon{background:#eeeafd;color:#6656bd}
+body.light .taskrow,body.light .goalrow,body.light .noterow,body.light .userrow{border-color:#e5e9f1}
+body.light .taskrow.done .tasktitle{color:#7a879b}
+body.light .progress{background:#e7eaf2}
+body.light .bars{border-color:#dce2ed}
+body.light .bar label{color:#596984}
+body.light .toast{background:#fff;border-color:var(--border);color:var(--text)}
+body.light button.ghost,body.light .iconbtn,body.light .theme-toggle{background:#f0f2f8;color:#34415c;border-color:var(--border)}
+body.light .linkbtn{color:#5948b2}
+body.light .authwrap{background:#f2f4f9}
+@media(max-width:760px){.theme-toggle{padding:7px 9px;gap:6px}.theme-toggle #themeLabel{display:none}.topactions{gap:6px}}
+
+</style></head>
+<body>
+<div id="auth" class="authwrap"><div class="authcard">
+ <div class="brand"><div class="brandmark">SP</div><div><strong>STUDY PRO</strong><small>AI Study Platform · 3.0</small></div></div>
+ <h1 id="authTitle">Xush kelibsiz!</h1><p class="muted" id="authDesc">Hisobingizga kiring va o‘qishni davom ettiring.</p>
+ <div id="nameField" class="field hidden"><label>Ismingiz</label><input id="regName" placeholder="Ismingiz"></div>
+ <div class="field"><label>Login</label><input id="loginUser" placeholder="Login" autocomplete="username"></div>
+ <div class="field"><label>Parol</label><input id="loginPass" type="password" placeholder="Parol" autocomplete="current-password"></div>
+ <button class="full" id="authButton" onclick="authSubmit()">Kirish</button>
+ <p class="muted" style="text-align:center;margin:17px 0 0"><span id="switchLabel">Hisobingiz yo‘qmi?</span> <button class="linkbtn" onclick="toggleAuth()" id="switchButton">Ro‘yxatdan o‘tish</button></p>
+ <p class="tiny muted" style="margin-top:22px">Demo admin: <b>admin</b> / <b>Admin123!</b></p>
+</div></div>
+<div id="app" class="app hidden">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">SP</div><div><strong>Study Pro</strong><small>AI Study Platform</small></div></div>
+ <div class="navlabel">NAVIGATION</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard" onclick="go('dashboard',this)"><span class="ico">⌂</span><span>Dashboard<small>Overview and analytics</small></span></button>
+  <button data-page="goals" onclick="go('goals',this)"><span class="ico">◎</span><span>Study Goals<small>Set and track goals</small></span></button>
+  <button data-page="focus" onclick="go('focus',this)"><span class="ico">◴</span><span>Focus Timer<small>Pomodoro & deep work</small></span></button>
+  <button data-page="tutor" onclick="go('tutor',this)"><span class="ico">◇</span><span>AI Tutor<small>Study assistant</small></span></button>
+  <button data-page="analytics" onclick="go('analytics',this)"><span class="ico">↗</span><span>Analytics<small>Progress insights</small></span></button>
+  <button data-page="groups" onclick="go('groups',this)"><span class="ico">▤</span><span>Study Groups<small>Collaborate & learn</small></span></button>
+  <button data-page="achievements" onclick="go('achievements',this)"><span class="ico">◆</span><span>Achievements<small>Badges & rewards</small></span></button>
+  <button data-page="tasks" onclick="go('tasks',this)"><span class="ico">☷</span><span>My Tasks<small>Daily to-do list</small></span></button>
+  <button data-page="settings" onclick="go('settings',this)"><span class="ico">⚙</span><span>Settings<small>Modes & backup</small></span></button>
+  <button id="adminNav" class="hidden" data-page="admin" onclick="go('admin',this)"><span class="ico">▣</span><span>Admin panel<small>Users overview</small></span></button>
+ </nav>
+ <div class="profile"><div class="avatar" id="avatar">S</div><div class="who"><strong id="profileName">Student</strong><small id="profileEmail">Online</small></div><button class="iconbtn" title="Chiqish" onclick="logout()">⇥</button></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="search"><span>⌕</span><input id="searchInput" placeholder="Search anything..." oninput="searchAll(this.value)"></div>
+ <div class="topactions"><button class="iconbtn" title="Bildirishnomalar" aria-label="Bildirishnomalar" onclick="notify('Hozircha yangi bildirishnoma yo‘q.')">♧</button><button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Rang rejimini almashtirish"><span class="theme-symbol" id="themeSymbol">☾</span><span id="themeLabel">Tungi rejim</span><span class="switch-track"><span class="switch-knob"></span></span></button><button class="iconbtn hideMobile" title="Yordam" aria-label="Yordam" onclick="go('tutor',document.querySelector('[data-page=tutor]'))">?</button><div class="avatar" id="topAvatar">S</div></div></header>
+ <div class="content">
+  <section class="page active" id="page-dashboard">
+   <div class="welcome"><div><h1>Welcome back! </h1><p>Build a consistent routine. Make steady progress.</p><div class="chips"><span class="chip">STREAK · <b id="streak">1</b> day</span><span class="chip">RANK · #<b id="rank">1</b></span><span class="chip">GOALS · <b id="completedGoals">0</b> completed</span></div></div>
+    <div class="quicktimer"><b>Quick Focus Timer</b><strong id="quickClock">25:00</strong><div class="row"><button onclick="startTimer()">▶</button><button onclick="resetTimer()">↻</button><button onclick="notify('Focus taymeri ishlayapti.')">◖</button></div></div>
+   </div>
+   <div class="stats">
+    <div class="stat"><div class="stathead"><span>Today's Study Time</span><span class="staticon">◷</span></div><strong id="studyHours">0m</strong><span class="trend">↗ Focus sessions</span></div>
+    <div class="stat"><div class="stathead"><span>Focus Score</span><span class="staticon">◉</span></div><strong id="focusScore">8.5/10</strong><span class="trend">↗ Keep it up</span></div>
+    <div class="stat"><div class="stathead"><span>Average Mood</span><span class="staticon">◉</span></div><strong>8.2/10</strong><span class="trend">↗ Stay positive</span></div>
+    <div class="stat"><div class="stathead"><span>Achievements</span><span class="staticon">◉</span></div><strong id="achievementCount">0</strong><span class="trend">↗ Badges earned</span></div>
+   </div>
+   <div class="grid2">
+    <div class="panel"><div class="panelhead"><h2>Today's Tasks</h2><button class="ghost" onclick="go('tasks',document.querySelector('[data-page=tasks]'))">View all</button></div><div id="dashTasks"></div></div>
+    <div class="panel"><div class="panelhead"><h2>Study Goals</h2><button class="ghost" onclick="go('goals',document.querySelector('[data-page=goals]'))">Manage</button></div><div id="dashGoals"></div></div>
+   </div>
+  </section>
+  <section class="page" id="page-tasks"><div class="panel"><div class="panelhead"><h2>My Tasks</h2><span class="pill">Daily planner</span></div><div class="formrow"><input id="taskInput" placeholder="Yangi vazifa nomi..."><input id="taskDate" type="date" style="max-width:170px"><button onclick="addTask()">+ Add</button></div><div id="taskList"></div></div></section>
+  <section class="page" id="page-goals"><div class="panel"><div class="panelhead"><h2>Study Goals</h2><span class="pill">Track your progress</span></div><div class="formrow"><input id="goalInput" placeholder="Maqsad nomi..."><button onclick="addGoal()">+ Add goal</button></div><div id="goalList"></div></div></section>
+  <section class="page" id="page-focus"><div class="panel timerbox"><span class="pill">POMODORO · DEEP WORK</span><h2>Focus on what matters</h2><div class="field" style="max-width:300px;margin:14px auto"><label>Focus rejimi</label><select id="focusMode" onchange="changeFocusMode()"><option value="25">Pomodoro · 25 daqiqa</option><option value="50">Deep Work · 50 daqiqa</option><option value="15">Quick Focus · 15 daqiqa</option><option value="custom">Custom · o‘zingiz belgilang</option></select></div><div id="customMinutesWrap" class="field hidden" style="max-width:180px;margin:10px auto"><label>Daqiqa (1–180)</label><input id="customMinutes" type="number" min="1" max="180" value="30"></div><div class="clock" id="mainClock">25:00</div><p class="muted">Tanlangan vaqt davomida diqqat bilan ishlang.</p><div class="timerbuttons"><button onclick="startTimer()">▶ Boshlash</button><button class="ghost" onclick="pauseTimer()">Ⅱ To‘xtatish</button><button class="ghost" onclick="resetTimer()">↻ Qayta boshlash</button></div><div id="timerStatus" class="muted">Tayyor bo‘lganda boshlang.</div><p class="tiny muted">Bugungi yakunlangan sessiyalar: <b id="sessionCount">0</b></p></div></section>
+  <section class="page" id="page-tutor"><div class="grid2"><div class="panel"><h2>AI Tutor</h2><p class="muted">Savolingizni yozing. Bu offline demo tutor oddiy o‘quv tavsiyalari va mavzu rejasini beradi.</p><textarea id="tutorQuestion" placeholder="Masalan: Python'da list nima?"></textarea><button style="margin-top:10px" onclick="askTutor()">Savol yuborish</button></div><div class="panel"><h2>Tutor javobi</h2><div id="tutorAnswer" class="note muted">Savolingizga javob shu yerda chiqadi.</div></div></div></section>
+  <section class="page" id="page-analytics"><div class="grid2"><div class="panel"><h2>Weekly study activity</h2><div class="bars" id="chart"></div><p class="tiny muted">Grafik sizning focus sessiyalaringiz asosida yangilanadi.</p></div><div class="panel"><h2>Progress overview</h2><div id="analyticsText"></div></div></div></section>
+  <section class="page" id="page-groups"><div class="panel"><h2>Study Groups</h2><p class="muted">O‘zingiz uchun o‘quv guruhlarini yarating va ro‘yxatini shu brauzerda saqlang.</p><div class="formrow"><input id="groupInput" placeholder="Guruh nomi..."><button onclick="addGroup()">+ Guruh yaratish</button></div><div id="groupList"></div></div></section>
+  <section class="page" id="page-achievements"><div class="panel"><h2>Achievements & Rewards</h2><div id="badges" class="grid3"></div></div></section>
+  <section class="page" id="page-settings"><div class="grid2">
+   <div class="panel"><h2>Appearance & modes</h2><div class="field"><label>Ko‘rinish rejimi</label><select id="themeMode" onchange="setTheme(this.value)"><option value="dark">Dark mode · qorong‘i</option><option value="light">Light mode · yorug‘</option><option value="system">System · qurilma sozlamasi</option></select></div><div class="field"><label>Dashboard ko‘rinishi</label><select id="densityMode" onchange="setDensity(this.value)"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div><p class="muted tiny">Ko‘rinish sozlamalari shu brauzerda saqlanadi.</p></div>
+   <div class="panel"><h2>Data backup</h2><p class="muted">Ma’lumotlaringizni JSON faylga saqlang yoki avvalgi zaxira nusxasini qaytaring.</p><div class="timerbuttons" style="justify-content:flex-start"><button onclick="exportData()">⬇ Export backup</button><button class="ghost" onclick="document.getElementById('importFile').click()">⬆ Import backup</button><input id="importFile" type="file" accept="application/json,.json" class="hidden" onchange="importData(event)"></div><p class="tiny muted">Import qilish hozirgi brauzer ma’lumotlarini almashtiradi.</p><hr style="border-color:var(--line);margin:18px 0"><button class="red" onclick="clearMyData()">Mening ma’lumotlarimni tozalash</button></div>
+  </div><div class="panel" style="margin-top:16px"><h2>Hisob haqida</h2><p id="accountInfo" class="muted"></p><p class="tiny muted">Bu bir faylli offline demo. Hisoblar va parollar faqat shu brauzer xotirasida saqlanadi; haqiqiy xavfsizlik uchun serverli versiya kerak.</p></div></section>
+  <section class="page" id="page-admin"><div class="panel"><h2>Admin panel</h2><p class="muted">Ro‘yxatdan o‘tgan foydalanuvchilar ro‘yxati.</p><div id="userList"></div></div></section>
+ </div>
+</main></div><div id="toast" class="toast hidden"></div>
+<script>
+const DBKEY='studypro_verse_v4';
+let db=JSON.parse(localStorage.getItem(DBKEY)||'null');
+if(!db){db={users:[{username:'admin',name:'Administrator',password:'Admin123!',role:'admin'}],data:{}};persist()}
+let current=null,reg=false,seconds=1500,timer=null;
+function persist(){localStorage.setItem(DBKEY,JSON.stringify(db))}
+function data(){if(!db.data[current])db.data[current]={tasks:[],goals:[],groups:[],sessions:0,minutes:0,notes:[]};let d=db.data[current];d.tasks??=[];d.goals??=[];d.groups??=[];d.sessions??=0;d.minutes??=0;d.notes??=[];return d}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function notify(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.add('hidden'),2600)}
+function toggleAuth(){reg=!reg;document.getElementById('authTitle').textContent=reg?'Hisob yaratish':'Xush kelibsiz!';document.getElementById('authDesc').textContent=reg?'Study Pro bilan o‘qish rejangizni boshlang.':'Hisobingizga kiring va o‘qishni davom ettiring.';document.getElementById('nameField').classList.toggle('hidden',!reg);document.getElementById('authButton').textContent=reg?'Ro‘yxatdan o‘tish':'Kirish';document.getElementById('switchLabel').textContent=reg?'Hisobingiz bormi?':'Hisobingiz yo‘qmi?';document.getElementById('switchButton').textContent=reg?'Kirish':'Ro‘yxatdan o‘tish'}
+function authSubmit(){let u=document.getElementById('loginUser').value.trim().toLowerCase(),p=document.getElementById('loginPass').value,n=document.getElementById('regName').value.trim();if(!u||!p)return notify('Login va parolni kiriting.');if(reg){if(!n)return notify('Ismingizni kiriting.');if(u.length<3||p.length<4)return notify('Login 3, parol 4 belgidan kam bo‘lmasin.');if(db.users.some(x=>x.username===u))return notify('Bu login band.');db.users.push({username:u,name:n,password:p,role:'user'});persist();notify('Hisob yaratildi. Endi kiring.');toggleAuth();return}let x=db.users.find(x=>x.username===u&&x.password===p);if(!x)return notify('Login yoki parol xato.');current=u;openApp()}
+function openApp(){document.getElementById('auth').classList.add('hidden');document.getElementById('app').classList.remove('hidden');let me=db.users.find(x=>x.username===current);let initial=(me.name||me.username).slice(0,1).toUpperCase();document.getElementById('profileName').textContent=me.name;document.getElementById('profileEmail').textContent='@'+me.username+' · Online';document.getElementById('avatar').textContent=initial;document.getElementById('topAvatar').textContent=initial;document.getElementById('adminNav').classList.toggle('hidden',me.role!=='admin');applySavedSettings();renderAll()}
+function logout(){pauseTimer();current=null;document.getElementById('app').classList.add('hidden');document.getElementById('auth').classList.remove('hidden');document.getElementById('loginPass').value=''}
+function go(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='admin')renderUsers();if(id==='analytics')renderAnalytics();if(id==='achievements')renderBadges();if(id==='settings')renderSettings()}
+function addTask(){let title=document.getElementById('taskInput').value.trim(),date=document.getElementById('taskDate').value;if(!title)return notify('Vazifa nomini kiriting.');data().tasks.unshift({id:Date.now(),title,date,done:false});document.getElementById('taskInput').value='';document.getElementById('taskDate').value='';persist();renderAll();notify('Vazifa qo‘shildi.')}
+function toggleTask(id){let t=data().tasks.find(x=>x.id===id);if(t)t.done=!t.done;persist();renderAll()}
+function delTask(id){data().tasks=data().tasks.filter(x=>x.id!==id);persist();renderAll()}
+function taskHTML(t){return `<div class="taskrow ${t.done?'done':''}"><input class="check" type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><div class="grow"><div class="tasktitle">${esc(t.title)}</div><div class="subline">${t.date?'Deadline: '+esc(t.date):'No deadline'}</div></div><button class="iconbtn" onclick="delTask(${t.id})"></button></div>`}
+function addGoal(){let v=document.getElementById('goalInput').value.trim();if(!v)return notify('Maqsad nomini yozing.');data().goals.unshift({id:Date.now(),title:v,progress:0});document.getElementById('goalInput').value='';persist();renderAll();notify('Maqsad qo‘shildi.')}
+function setGoal(id,delta){let g=data().goals.find(x=>x.id===id);if(g)g.progress=Math.max(0,Math.min(100,g.progress+delta));persist();renderAll()}
+function delGoal(id){data().goals=data().goals.filter(x=>x.id!==id);persist();renderAll()}
+function goalHTML(g){return `<div class="goalrow"><div class="grow"><b>${esc(g.title)}</b><div class="progress"><span style="width:${g.progress}%"></span></div><div class="subline">${g.progress}% completed</div></div><button class="iconbtn" onclick="setGoal(${g.id},10)">+10%</button><button class="iconbtn" onclick="delGoal(${g.id})"></button></div>`}
+function addGroup(){let v=document.getElementById('groupInput').value.trim();if(!v)return notify('Guruh nomini yozing.');data().groups.push({id:Date.now(),name:v});document.getElementById('groupInput').value='';persist();renderGroups()}
+function delGroup(id){data().groups=data().groups.filter(g=>g.id!==id);persist();renderGroups()}
+function renderGroups(){let a=data().groups;document.getElementById('groupList').innerHTML=a.map(g=>`<div class="goalrow"><div class="grow"><b>Guruh · ${esc(g.name)}</b><div class="subline">Study group</div></div><button class="iconbtn" onclick="delGroup(${g.id})"></button></div>`).join('')||'<div class="empty">Hali guruh yo‘q.</div>'}
+function renderAll(){let d=data();document.getElementById('taskList').innerHTML=d.tasks.map(taskHTML).join('')||'<div class="empty">Vazifalar yo‘q. Birinchi vazifangizni qo‘shing.</div>';document.getElementById('dashTasks').innerHTML=d.tasks.slice(0,4).map(taskHTML).join('')||'<div class="empty">Bugun uchun vazifa qo‘shing.</div>';document.getElementById('goalList').innerHTML=d.goals.map(goalHTML).join('')||'<div class="empty">Maqsadlaringizni kiriting.</div>';document.getElementById('dashGoals').innerHTML=d.goals.slice(0,3).map(goalHTML).join('')||'<div class="empty">Hali maqsad yo‘q.</div>';document.getElementById('studyHours').textContent=d.minutes?Math.floor(d.minutes/60)+'h '+d.minutes%60+'m':'0m';document.getElementById('completedGoals').textContent=d.goals.filter(g=>g.progress===100).length;document.getElementById('achievementCount').textContent=earned().length;document.getElementById('streak').textContent=d.sessions?Math.min(d.sessions,7):1;document.getElementById('rank').textContent=1+Math.floor(d.minutes/60);document.getElementById('sessionCount').textContent=d.sessions;renderGroups()}
+let focusTotal=1500, focusStartedAt=null;
+function selectedFocusSeconds(){let mode=document.getElementById('focusMode')?.value||'25';if(mode==='custom'){let n=Number(document.getElementById('customMinutes')?.value||30);return Math.max(1,Math.min(180,n))*60}return Number(mode)*60}
+function changeFocusMode(){pauseTimer();document.getElementById('customMinutesWrap').classList.toggle('hidden',document.getElementById('focusMode').value!=='custom');focusTotal=selectedFocusSeconds();seconds=focusTotal;clockUpdate();document.getElementById('timerStatus').textContent='Rejim tanlandi.'}
+function startTimer(){if(timer)return;if(!current)return;notify('Focus sessiyasi boshlandi.');focusStartedAt=Date.now();timer=setInterval(()=>{seconds--;clockUpdate();if(seconds%60===0){data().minutes++;persist();document.getElementById('studyHours').textContent=Math.floor(data().minutes/60)+'h '+data().minutes%60+'m'}if(seconds<=0){pauseTimer();data().sessions++;persist();renderAll();notify('Focus vaqti tugadi! Tanaffus qiling.');seconds=focusTotal;clockUpdate()}},1000);document.getElementById('timerStatus').textContent='Focus davom etmoqda…'}
+function pauseTimer(){if(timer){clearInterval(timer);timer=null;document.getElementById('timerStatus').textContent='Taymer to‘xtatildi.'}}
+function resetTimer(){pauseTimer();seconds=focusTotal;clockUpdate();document.getElementById('timerStatus').textContent='Taymer qayta sozlandi.'}
+function applySavedSettings(){let s=JSON.parse(localStorage.getItem('studypro_settings')||'{}');let mode=s.theme||'dark';setTheme(mode,false);document.getElementById('themeMode').value=mode;let density=s.density||'comfortable';document.getElementById('densityMode').value=density;setDensity(density,false)}
+function syncThemeToggle(){let light=document.body.classList.contains('light'),label=document.getElementById('themeLabel'),symbol=document.getElementById('themeSymbol'),btn=document.getElementById('themeToggle');if(label)label.textContent=light?'Kunduzgi rejim':'Tungi rejim';if(symbol)symbol.textContent=light?'☀':'☾';if(btn)btn.setAttribute('aria-pressed',String(light))}
+function toggleTheme(){let next=document.body.classList.contains('light')?'dark':'light';setTheme(next);let sel=document.getElementById('themeMode');if(sel)sel.value=next}
+function setTheme(mode,save=true){if(mode==='system'){document.body.classList.toggle('light',window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)}else document.body.classList.toggle('light',mode==='light');if(save){let s=JSON.parse(localStorage.getItem('studypro_settings')||'{}');s.theme=mode;localStorage.setItem('studypro_settings',JSON.stringify(s))}syncThemeToggle()}
+function setDensity(mode,save=true){document.body.classList.toggle('compact',mode==='compact');if(save){let s=JSON.parse(localStorage.getItem('studypro_settings')||'{}');s.density=mode;localStorage.setItem('studypro_settings',JSON.stringify(s))}}
+function renderSettings(){let me=db.users.find(x=>x.username===current);document.getElementById('accountInfo').textContent='Login: '+me.username+' · Ism: '+me.name+' · Rol: '+me.role}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='study-pro-backup.json';a.click();URL.revokeObjectURL(a.href);notify('Backup yuklab olindi.')}
+function importData(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||!Array.isArray(x.users)||!x.data||typeof x.data!=='object')throw Error();if(!x.users.some(u=>u.username===current))throw Error();if(!confirm('Backupni yuklash hozirgi ma’lumotlarni almashtiradi. Davom etasizmi?'))return;db=x;persist();openApp();notify('Backup muvaffaqiyatli tiklandi.')}catch(e){notify('Backup fayli noto‘g‘ri yoki mos emas.')}ev.target.value=''};r.readAsText(f)}
+function clearMyData(){if(!confirm('Faqat sizning vazifalar, maqsadlar va guruhlaringiz o‘chadi. Davom etasizmi?'))return;delete db.data[current];persist();renderAll();notify('Shaxsiy ma’lumotlar tozalandi.')}
+function clockUpdate(){let s=Math.max(0,seconds),v=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');document.getElementById('mainClock').textContent=v;document.getElementById('quickClock').textContent=v}
+function askTutor(){let q=document.getElementById('tutorQuestion').value.trim();if(!q)return notify('Savolingizni yozing.');let answer='Savolingiz: “'+q+'”\\n\\nO‘rganish uchun tavsiya:\\n1. Mavzuning asosiy ta’rifini yozib oling.\\n2. Bitta sodda misol bilan sinab ko‘ring.\\n3. O‘zingiz mustaqil mashq bajaring.\\n4. Tushunmagan joyingizni aniqroq savol qilib bering.\\n\\nEslatma: bu Study Pro ichidagi offline demo yordamchi; u internetdagi AI modeliga ulanmagan.';document.getElementById('tutorAnswer').textContent=answer}
+function renderAnalytics(){let d=data(),vals=[0,0,0,0,0,0,0];if(d.sessions)vals[6]=Math.min(100,d.minutes*2);document.getElementById('chart').innerHTML=vals.map((v,i)=>`<div class="bar" style="height:${Math.max(5,v)}%"><label>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]}</label></div>`).join('');document.getElementById('analyticsText').innerHTML=`<p>Jami focus vaqti: <b>${d.minutes} daqiqa</b></p><p>Focus sessiyalari: <b>${d.sessions}</b></p><p>Bajarilgan vazifalar: <b>${d.tasks.filter(t=>t.done).length}/${d.tasks.length}</b></p><p>Maqsadlar: <b>${d.goals.filter(g=>g.progress===100).length}/${d.goals.length}</b> yakunlangan</p>`}
+function earned(){let d=data(),a=[];if(d.tasks.some(t=>t.done))a.push(['','First task','Birinchi vazifa bajarildi']);if(d.sessions>0)a.push(['◷','Focus starter','Birinchi focus sessiyasi']);if(d.goals.some(g=>g.progress===100))a.push(['◎','Goal achiever','Maqsad 100% bajarildi']);if(d.tasks.filter(t=>t.done).length>=5)a.push(['◆','Productive','5 ta vazifa bajarildi']);return a}
+function renderBadges(){let a=earned();document.getElementById('badges').innerHTML=a.map(x=>`<div class="stat"><div class="staticon">${x[0]}</div><h3>${x[1]}</h3><p class="muted">${x[2]}</p></div>`).join('')||'<div class="empty">Birinchi badge olish uchun vazifa bajaring yoki focus sessiyasini tugating.</div>'}
+function renderUsers(){document.getElementById('userList').innerHTML=db.users.map(u=>`<div class="userrow"><div class="avatar">${esc(u.name.slice(0,1).toUpperCase())}</div><div class="grow"><b>${esc(u.name)}</b><div class="subline">@${esc(u.username)}</div></div><span class="pill">${u.role}</span></div>`).join('')}
+function searchAll(v){if(!v.trim())return;let q=v.toLowerCase();let d=data();let hits=d.tasks.filter(t=>t.title.toLowerCase().includes(q));if(hits.length){go('tasks',document.querySelector('[data-page=tasks]'));notify(hits.length+' ta mos vazifa topildi.')}else{let goals=d.goals.filter(g=>g.title.toLowerCase().includes(q));if(goals.length){go('goals',document.querySelector('[data-page=goals]'));notify(goals.length+' ta mos maqsad topildi.')}else notify('Mos natija topilmadi.')}}
+clockUpdate();
+document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')authSubmit()});
+document.getElementById('loginUser').addEventListener('keydown',e=>{if(e.key==='Enter')authSubmit()});
+</script></body></html>
